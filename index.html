@@ -11,7 +11,6 @@
   --phantom:#7a5cff; --phantom2:#c9bfff; --danger:#ff3355; --ok:#59ffa4;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
-html{scroll-behavior:smooth;}
 body{
   background:
     radial-gradient(900px 500px at 85% -10%, rgba(122,92,255,.20), transparent 60%),
@@ -25,37 +24,25 @@ a{color:var(--phantom2);}
 button{font-family:inherit; cursor:pointer;}
 .wrap{max-width:880px; margin:0 auto; padding:20px 16px 80px;}
 .hidden{display:none !important;}
-
-/* ---------- boot ---------- */
 #boot{min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px;}
 .boot-kicker{letter-spacing:.5em; color:var(--muted); font-size:13px; border:1px solid var(--line); padding:4px 14px 4px 20px; background:rgba(18,14,34,.7);}
-.boot-title{font-size:clamp(44px,10vw,84px); font-weight:900; letter-spacing:.08em; line-height:1.1; margin:26px 0 6px;
-  text-shadow:6px 6px 0 rgba(122,92,255,.35);}
+.boot-title{font-size:clamp(44px,10vw,84px); font-weight:900; letter-spacing:.08em; line-height:1.1; margin:26px 0 6px; text-shadow:6px 6px 0 rgba(122,92,255,.35);}
 .boot-title span{color:var(--phantom2);}
 .boot-sub{color:var(--muted); font-size:clamp(15px,3.4vw,19px); margin-bottom:10px;}
 .boot-warn{border:1px solid var(--danger); color:#ffb3c0; padding:10px 18px; max-width:560px; background:rgba(255,51,85,.06); margin:18px 0 30px; font-size:15px;}
-.btn{
-  display:inline-block; background:var(--phantom); color:#fff; border:none;
-  font-size:19px; font-weight:800; letter-spacing:.2em; padding:16px 42px;
-  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
-  box-shadow:6px 6px 0 rgba(0,0,0,.55);
-}
+.btn{display:inline-block; background:var(--phantom); color:#fff; border:none; font-size:19px; font-weight:800; letter-spacing:.2em; padding:16px 42px;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px); box-shadow:6px 6px 0 rgba(0,0,0,.55);}
 .btn:active{transform:translate(3px,3px); box-shadow:2px 2px 0 rgba(0,0,0,.55);}
 .btn.ghost{background:transparent; border:1px solid var(--line); color:var(--ink); box-shadow:none;}
 .btn.danger{background:var(--danger);}
+.btn.small{font-size:15px; padding:10px 22px;}
 .btn:disabled{opacity:.35; cursor:not-allowed;}
-
-/* ---------- terminal ---------- */
 header.term-head{border-bottom:3px double var(--line); padding:18px 0 12px; margin-bottom:20px;}
 .term-head h1{font-size:clamp(24px,5.4vw,34px); letter-spacing:.14em;}
 .term-head h1 span{color:var(--phantom2);}
 .term-head p{color:var(--muted); font-size:14px; letter-spacing:.2em;}
-.panel{
-  background:linear-gradient(180deg,var(--panel2),var(--panel));
-  border:1px solid var(--line); padding:20px; margin-bottom:20px;
-  box-shadow:8px 8px 0 rgba(0,0,0,.45);
-  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
-}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); padding:20px; margin-bottom:20px;
+  box-shadow:8px 8px 0 rgba(0,0,0,.45); clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);}
 .panel h2{font-size:20px; letter-spacing:.18em; border-left:6px solid var(--phantom); padding-left:12px; margin-bottom:12px;}
 .panel h2 .tag{float:right; font-size:12px; color:var(--muted); letter-spacing:.2em;}
 .countline{font-size:19px;}
@@ -64,72 +51,91 @@ header.term-head{border-bottom:3px double var(--line); padding:18px 0 12px; marg
 table.subjects{width:100%; border-collapse:collapse; font-size:16px;}
 table.subjects td, table.subjects th{border-bottom:1px solid rgba(58,47,102,.6); padding:7px 8px; text-align:left;}
 table.subjects th{color:var(--muted); font-size:13px; letter-spacing:.2em;}
+table.subjects tbody tr[data-testi]{cursor:pointer;}
+table.subjects tbody tr[data-testi]:hover td{background:rgba(122,92,255,.10);}
+table.subjects tbody tr.collected td .mark{color:var(--ok);}
+.mark{color:var(--muted); font-size:13px; letter-spacing:.1em;}
 tr.blacked td{color:transparent; text-shadow:0 0 14px rgba(236,233,247,.55); user-select:none;}
 tr.blacked td.num{color:var(--danger); text-shadow:none; font-weight:900;}
 .log{border-left:3px solid var(--line); padding:6px 0 6px 14px; margin:12px 0; color:#d9d4ee;}
 .log .who{color:var(--phantom2); font-size:13px; letter-spacing:.25em; display:block;}
 .blackout{background:#000; color:#000; padding:0 8px; border:1px solid #241d47; cursor:pointer;}
 .blackout.revealed{background:rgba(122,92,255,.15); color:var(--phantom2);}
-.fragment-chip{display:inline-block; border:1px solid var(--phantom); color:var(--phantom2);
-  font-size:24px; font-weight:900; padding:2px 16px; margin:6px 4px; background:rgba(122,92,255,.10); letter-spacing:.3em;}
+.fragment-chip{display:inline-block; border:1px solid var(--phantom); color:var(--phantom2); font-size:24px; font-weight:900; padding:2px 16px; margin:6px 4px; background:rgba(122,92,255,.10); letter-spacing:.3em;}
 .door{border:1px solid var(--line); padding:16px; margin:14px 0; background:rgba(0,0,0,.25);}
 .door h3{font-size:18px; letter-spacing:.15em; margin-bottom:6px;}
 .door h3 .state{float:right; font-size:13px; letter-spacing:.2em;}
 .state.locked{color:var(--danger);} .state.open{color:var(--ok);}
 .door p{color:#cfc9e8; font-size:16px;}
 .door .hintline{color:var(--muted); font-size:14px;}
-.gate-form{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
-.gate-form input{
-  flex:1 1 200px; background:#0a0817; border:1px solid var(--line); color:var(--ink);
-  font-size:19px; padding:12px 14px; letter-spacing:.15em; font-family:inherit;
-}
-.gate-form input:focus{outline:2px solid var(--phantom); outline-offset:1px;}
 .gate-msg{margin-top:10px; font-size:15px; min-height:1.6em;}
 .gate-msg.err{color:#ff8299;} .gate-msg.ok{color:var(--ok);}
 .progressline{font-size:15px; color:var(--muted); letter-spacing:.15em;}
 .progressline b{color:var(--phantom2);}
+/* swatches */
+.swatches{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px;}
+.swatch{width:64px; height:64px; border:2px solid rgba(255,255,255,.25); cursor:pointer; padding:0;}
+.swatch:active{transform:scale(.94);}
+.swatch:disabled{opacity:.35; cursor:not-allowed;}
+/* cameras */
+.cams{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px;}
+.cam{background:#0a0817; border:1px solid var(--line); color:var(--ink); padding:14px 6px; font-size:15px; letter-spacing:.15em;}
+.cam.found{border-color:var(--ok); color:var(--ok);}
+.cam:disabled{opacity:.4;}
+.cam-view{border:1px solid var(--line); background:#050410; padding:14px; margin-top:12px; min-height:76px; font-size:16px;}
+/* keypad */
+.keypad-wrap{margin-top:14px;}
+.keypad-display{background:#0a0817; border:1px solid var(--line); font-size:28px; letter-spacing:.6em; text-align:center; padding:8px; min-height:58px; color:var(--phantom2);}
+.keypad{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-width:300px; margin:10px auto 0;}
+.keypad button{background:var(--panel2); border:1px solid var(--line); color:var(--ink); font-size:20px; padding:12px 0;}
+.keypad button:active{background:var(--phantom);}
+.keypad button:disabled{opacity:.35;}
+/* order chips */
+.order-slots{font-size:26px; letter-spacing:.4em; text-align:center; border:1px dashed var(--line); padding:10px; margin-top:12px; min-height:64px; color:var(--phantom2); font-weight:900;}
+.order-chips{display:flex; gap:10px; justify-content:center; margin-top:12px; flex-wrap:wrap;}
+.order-chip{font-size:24px; font-weight:900; padding:8px 22px; background:rgba(122,92,255,.12); border:1px solid var(--phantom); color:var(--phantom2);}
+.order-chip.used{opacity:.25;}
+.order-chip:disabled{cursor:not-allowed;}
+/* hijack */
+.hijack{border:2px solid var(--danger); background:linear-gradient(180deg, rgba(255,51,85,.10), rgba(0,0,0,.35)); padding:18px; margin:16px 0;}
+.hijack h3{color:#ffb3c0; letter-spacing:.2em; font-size:17px; margin-bottom:8px;}
+.hijack .choices{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+.hijack .reply{margin-top:12px; border-left:3px solid var(--danger); padding-left:12px; color:#ffd9df;}
+/* testimony */
+.testi-box{border:1px solid var(--phantom); background:rgba(122,92,255,.08); padding:16px; margin-top:14px;}
+.testi-box .who{color:var(--phantom2); font-size:13px; letter-spacing:.25em; display:block; margin-bottom:6px;}
 .final-choice{display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;}
-.final-choice .btn{flex:1 1 220px;}
+.final-choice .btn{flex:1 1 200px;}
 .ending{text-align:center; padding:34px 10px;}
 .ending .big{font-size:clamp(26px,6vw,40px); font-weight:900; letter-spacing:.12em; margin:14px 0;}
 .ending p{max-width:620px; margin:10px auto; color:#ddd8f2;}
-.silhouette{
-  width:170px; height:220px; margin:18px auto; position:relative;
-  background:linear-gradient(180deg,#191233,#0a0817);
-  border:1px solid var(--line);
-  clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);
-  display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
-}
-.silhouette .face{
-  width:104px; height:150px; background:#050410;
-  border-radius:52px 52px 18px 18px; position:relative; margin-bottom:-8px;
-  box-shadow:0 0 0 10px rgba(122,92,255,.10);
-}
+.silhouette{width:170px; height:220px; margin:18px auto; position:relative; background:linear-gradient(180deg,#191233,#0a0817); border:1px solid var(--line);
+  clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px); display:flex; align-items:flex-end; justify-content:center; overflow:hidden;}
+.silhouette .face{width:104px; height:150px; background:#050410; border-radius:52px 52px 18px 18px; position:relative; margin-bottom:-8px; box-shadow:0 0 0 10px rgba(122,92,255,.10);}
 .silhouette .face::before{content:""; position:absolute; top:52px; left:20px; width:16px; height:8px; background:var(--phantom); box-shadow:48px 0 0 rgba(122,92,255,.25);}
 .silhouette .face::after{content:"NO.00"; position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); color:var(--danger); font-size:13px; letter-spacing:.3em;}
 footer.site-foot{border-top:3px double var(--line); margin-top:34px; padding-top:14px; color:var(--muted); font-size:13px; letter-spacing:.18em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
 footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
 .small-note{font-size:13px; color:var(--muted);}
+.ver{color:var(--phantom2);}
 </style>
 </head>
 <body>
 
-<!-- ============ BOOT ============ -->
 <section id="boot">
   <div class="boot-kicker">RESTRICTED TERMINAL</div>
   <h1 class="boot-title">NULL <span>ABYSS</span></h1>
-  <p class="boot-sub">— 存在しない NO.00 —</p>
+  <p class="boot-sub">— 存在しない NO.00 — <span class="ver">Ver 2.0</span></p>
   <p>ABYSSの記録は10件のはずだった。<br>だが、数えると11件ある。</p>
   <div class="boot-warn">警告：この端末は削除済み記録に接続しています。<br>先に進む場合、観測者として記録されます。</div>
   <button class="btn" id="enterBtn">接続する</button>
-  <p class="small-note" style="margin-top:22px;">この謎は、このサイトの中だけでは解けません。<br>AFTERIMAGE と ABYSS の記録も必要になります。</p>
+  <p class="small-note" style="margin-top:22px;">この謎は、このサイトの中だけでは解けません。<br>AFTERIMAGE と ABYSS の記録も必要になります。<br>そして今度は、消された者が途中で喋りかけてきます。</p>
 </section>
 
-<!-- ============ TERMINAL ============ -->
 <main id="terminal" class="wrap hidden">
   <header class="term-head">
     <h1>NULL <span>ABYSS</span> // 削除記録復元端末</h1>
-    <p>OBSERVER TERMINAL — RECORD RESTORATION</p>
+    <p>OBSERVER TERMINAL — RECORD RESTORATION Ver 2.0</p>
   </header>
 
   <section class="panel">
@@ -142,26 +148,22 @@ footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
       件数の「11」を押した観測者へ。よく気づきました。<br>
       消された者の名は、3つの欠片に割れて残っています。1つ目はここに置きます。
       <div><span class="fragment-chip">ル</span></div>
-      <span class="small-note">※ 名の欠片は、あと2つ。扉の向こうと、記録の奥に眠っています。</span>
+      <span class="small-note">※ 名の欠片は、あと2つ。扉の向こうに眠っています。順番は最後の扉で必要になります。</span>
     </div>
   </section>
 
   <section class="panel">
-    <h2>対象一覧 <span class="tag">SUBJECTS / 10</span></h2>
+    <h2>対象一覧と証言 <span class="tag">SUBJECTS / TESTIMONY</span></h2>
+    <p>各対象の行を押すと、その対象が NO.00 について残した「証言」を回収できます。<br>
+    <span class="progressline">証言回収：<b id="testiCount">0 / 10</b>　— 全員の証言を集めると、最後の選択肢が増えます。</span></p>
     <table class="subjects">
-      <tr><th>番号</th><th>名前</th><th>状態</th></tr>
-      <tr><td>NO.01</td><td>クロノ</td><td>収容中</td></tr>
-      <tr><td>NO.04</td><td>アリス</td><td>収容中</td></tr>
-      <tr><td>NO.07</td><td>ノクス</td><td>収容中</td></tr>
-      <tr><td>NO.09</td><td>仮名2025</td><td>収容中 — 最も危険</td></tr>
-      <tr><td>NO.11</td><td>エコー</td><td>収容中</td></tr>
-      <tr><td>NO.13</td><td>レプリカ</td><td>収容中</td></tr>
-      <tr><td>NO.15</td><td>ヴェール</td><td>収容中</td></tr>
-      <tr><td>NO.19</td><td>グラビティ</td><td>収容中</td></tr>
-      <tr><td>NO.24</td><td>オラクル</td><td>収容中</td></tr>
-      <tr><td>NO.99</td><td>アビス・コア</td><td>収容中</td></tr>
-      <tr class="blacked"><td class="num">NO.00</td><td>■■■■</td><td>削除済み</td></tr>
+      <thead><tr><th>番号</th><th>名前</th><th>状態</th><th>証言</th></tr></thead>
+      <tbody id="subjectBody"></tbody>
     </table>
+    <div id="testiBox" class="testi-box hidden">
+      <span class="who" id="testiWho"></span>
+      <p id="testiText"></p>
+    </div>
     <p class="small-note">※ 一覧の元データは <a href="https://2525582.github.io/abyss/" target="_blank" rel="noopener">ABYSS // 統合収容監視ターミナル</a> にあります。</p>
   </section>
 
@@ -170,17 +172,17 @@ footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
     <div class="log">
       <span class="who">職員日誌 — 欠落ページ</span>
       NO.00の処分が決まった日、担当職員はこう書いて残した。<br>
-      「鍵は遠くに隠すな。あの子は蝶に縁がある。<span class="blackout" data-reveal>蝶の力を育てた姉</span>の色を、そのまま鍵にした」
+      「鍵は遠くに隠すな。あの子は蝶に縁がある。<span class="blackout" data-reveal>蝶の力を育てた姉</span>の色を、そのまま鍵にした。今度は打たせるな。目で見て、選ばせろ」
     </div>
     <div class="log">
       <span class="who">干渉記録 — NO.11 エコー</span>
-      エコーは消去作業の音声を今も反響させている。再生すると、職員の声が混ざる。<br>
-      「二つ目の鍵は……年号で呼ばれた者……その数字を……」
+      エコーは消去作業の日の監視音声を反響させている。その日の映像は CAM 03 にだけ残った。<br>
+      「二つ目の鍵は……あの子の名前に……数字で……」
     </div>
     <div class="log">
       <span class="who">予言 — NO.24 オラクル</span>
-      「名は三つに割れた。一つは数の嘘の中。一つは色の扉の向こう。一つは、年号の扉の向こう。<br>
-      三つを結えた者だけが、結えたはずの名を呼べる」
+      「名は三つに割れた。一つは数の嘘の中。一つは色の扉の向こう。一つは、映像の扉の向こう。<br>
+      拾った順ではなく、結ぶ順に並べよ。ユ・エ・ル——と」
     </div>
     <p class="small-note">黒塗りの部分は押すと読めます。ヒントの元データは
       <a href="https://2525582.github.io/afterimage/" target="_blank" rel="noopener">CHARACTER ARCHIVE — AFTERIMAGE</a> と
@@ -189,17 +191,13 @@ footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
 
   <section class="panel">
     <h2>復元の扉 <span class="tag">RESTORATION</span></h2>
-    <p class="progressline">復元進行度：<b id="progressText">0 / 3</b>　（進行はこの端末に保存されます）</p>
+    <p class="progressline">復元進行度：<b id="progressText">0 / 3</b>　（進行と証言はこの端末に保存されます）</p>
 
     <div class="door" id="door1">
-      <h3>第一の扉 — 色の鍵 <span class="state locked" id="state1">LOCKED</span></h3>
-      <p>蝶の力を「育てた姉」のテーマカラーが鍵です。<br>
-      AFTERIMAGE の記録で、その子の色コード（6桁）を確かめてください。</p>
-      <p class="hintline">入力例：A1B2C3 の形。記号は不要です。</p>
-      <form class="gate-form" data-gate="1">
-        <input type="text" inputmode="text" autocomplete="off" placeholder="色コード6桁" aria-label="第一の扉の鍵">
-        <button class="btn" type="submit">開く</button>
-      </form>
+      <h3>第一の扉 — 色を再現する <span class="state locked" id="state1">LOCKED</span></h3>
+      <p>蝶の力を「育てた姉」のテーマカラーを、目で見て再現してください。<br>
+      AFTERIMAGE の記録でその子の色を確かめ、下の色見本から同じ色を押してください。コード入力はありません。</p>
+      <div class="swatches" id="swatches"></div>
       <p class="gate-msg" id="msg1"></p>
       <div id="reward1" class="hidden">
         <div class="log">
@@ -211,33 +209,62 @@ footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
       </div>
     </div>
 
+    <div class="hijack hidden" id="hijack1">
+      <h3>!! 端末への干渉を検知 — 発信元：NO.00</h3>
+      <p>「……あ、繋がった。ねえ、今の色。私の色じゃないのに、なんで懐かしいんだろう。<br>
+      あなたは、私をどうしたいの？」</p>
+      <div class="choices">
+        <button class="btn small" data-hijack="1" data-choice="save">助けたい</button>
+        <button class="btn small ghost" data-hijack="1" data-choice="truth">真実を知りたい</button>
+      </div>
+      <p class="reply hidden" id="hijackReply1"></p>
+    </div>
+
     <div class="door" id="door2">
-      <h3>第二の扉 — 年号の鍵 <span class="state locked" id="state2">LOCKED</span></h3>
+      <h3>第二の扉 — 映像から探す <span class="state locked" id="state2">LOCKED</span></h3>
       <p>第一の扉が開くと、この扉が目覚めます。<br>
-      「年号で呼ばれた者」— ABYSSで最も危険とされる実験体の名に含まれる、4桁の数字が鍵です。</p>
-      <form class="gate-form" data-gate="2">
-        <input type="text" inputmode="numeric" autocomplete="off" placeholder="4桁の数字" aria-label="第二の扉の鍵" disabled>
-        <button class="btn" type="submit" disabled>開く</button>
-      </form>
+      消去作業の日の監視カメラは6台。映像を1台ずつ確かめ、隠れた4桁の数字を見つけて、キーパッドで入力してください。</p>
+      <div class="cams" id="cams"></div>
+      <div class="cam-view" id="camView">カメラを選ぶと、記録映像の内容がここに表示されます。</div>
+      <div class="keypad-wrap">
+        <div class="keypad-display" id="padDisplay"></div>
+        <div class="keypad" id="keypad"></div>
+        <div style="text-align:center; margin-top:10px;">
+          <button class="btn small" id="padConfirm" disabled>決定</button>
+          <button class="btn small ghost" id="padClear" disabled>消す</button>
+        </div>
+      </div>
       <p class="gate-msg" id="msg2"></p>
       <div id="reward2" class="hidden">
         <div class="log">
           <span class="who">復元断片 — 声</span>
-          エコーの反響が止んだ。最後に残ったのは、名を呼ぶ声の欠片。
+          映像のノイズが止んだ。最後に残ったのは、名を呼ぶ声の欠片。
           <div><span class="fragment-chip">エ</span></div>
-          <span class="small-note">名の欠片：ユ ＋ エ ＋ ル 。順に結えば、名が見えます。</span>
+          <span class="small-note">名の欠片：ユ ＋ エ ＋ ル 。最後の扉で、結ぶ順に並べてください。</span>
         </div>
       </div>
     </div>
 
+    <div class="hijack hidden" id="hijack2">
+      <h3>!! 端末への干渉を検知 — 発信元：NO.00</h3>
+      <p>「映像、見たんだ。あの日、私は泣いてなかったよ。結ぶ役目が終わるだけだと思ってた。<br>
+      ……でも、名前を呼ばれたら、帰りたくなっちゃったな」</p>
+      <div class="choices">
+        <button class="btn small" data-hijack="2" data-choice="call">必ず呼ぶ</button>
+        <button class="btn small ghost" data-hijack="2" data-choice="doubt">まだ迷っている</button>
+      </div>
+      <p class="reply hidden" id="hijackReply2"></p>
+    </div>
+
     <div class="door" id="door3">
-      <h3>最後の扉 — 名の鍵 <span class="state locked" id="state3">LOCKED</span></h3>
-      <p>集めた3つの欠片を結えた「名」を呼んでください。<br>
-      名を呼ばれた者は、戻ってきます。</p>
-      <form class="gate-form" data-gate="3">
-        <input type="text" autocomplete="off" placeholder="名（カタカナ）" aria-label="最後の扉の鍵" disabled>
-        <button class="btn" type="submit" disabled>名を呼ぶ</button>
-      </form>
+      <h3>最後の扉 — 名を結ぶ <span class="state locked" id="state3">LOCKED</span></h3>
+      <p>集めた3つの欠片を、結ぶ順（ユ・エ・ル）に押してください。<br>
+      名を結ばれた者は、戻ってきます。</p>
+      <div class="order-slots" id="orderSlots">＿ ＿ ＿</div>
+      <div class="order-chips" id="orderChips"></div>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="btn small ghost" id="orderReset" disabled>並べ直す</button>
+      </div>
       <p class="gate-msg" id="msg3"></p>
     </div>
   </section>
@@ -254,12 +281,14 @@ footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
     <div class="log">
       <span class="who">ユエル — 最初の言葉</span>
       「やっと呼んでくれた。……ねえ、決めて。<br>
-      私を外に出す？　それとも、もう一度ここに結い直す？」
+      私を外に出す？　もう一度ここに結い直す？　それとも——」
     </div>
-    <p>最後の選択です。どちらを選んでも、結末は記録されます。</p>
+    <p id="archiveNote" class="hidden" style="color:var(--ok);">全員の証言が集まっています。ユエルの居場所を「記録の中」に作る、第三の選択が開きました。</p>
+    <p>最後の選択です。どの結末も記録されます。</p>
     <div class="final-choice">
       <button class="btn" id="releaseBtn">解放する</button>
       <button class="btn danger" id="sealBtn">封印する</button>
+      <button class="btn ghost hidden" id="archiveBtn">記録に残す</button>
     </div>
   </section>
 
@@ -280,129 +309,294 @@ footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
       <p>数えてください。対象は10体。記録は——11件のままです。</p>
       <p style="margin-top:18px;">NULL ABYSS — 封印エンド到達<br>記録者（作者）：ぱんだ</p>
     </div>
+    <div class="ending hidden" id="endingArchive">
+      <p class="progressline">ENDING — ARCHIVE（証言コンプリート特典）</p>
+      <p class="big">結び目は、居場所になった。</p>
+      <p>10人全員の証言が揃ったことで、ユエルは「消された者」ではなく「記録された者」として、両方の記録庫に名を取り戻した。</p>
+      <p>対象一覧は11件になった。誰も、それを異常とは呼ばない。</p>
+      <p>ユエルからの伝言：「今度は最初から、ここにいるよ。遊びに来てね」</p>
+      <p style="margin-top:18px;">NULL ABYSS — 記録エンド到達<br>記録者（作者）：ぱんだ</p>
+    </div>
     <div style="text-align:center; margin-top:10px;">
       <button class="btn ghost" id="resetBtn">記録をリセットして最初から</button>
     </div>
   </section>
 
   <footer class="site-foot">
-    <span>NULL ABYSS — A FAN-MADE PUZZLE LINKED TO AFTERIMAGE / ABYSS</span>
+    <span>NULL ABYSS Ver 2.0 — A FAN-MADE PUZZLE LINKED TO AFTERIMAGE / ABYSS</span>
     <span>AUTHOR: ぱんだ <span class="dot" id="footDot">.</span></span>
   </footer>
 </main>
 
 <script>
 (function(){
-  var KEY = "nullAbyssProgressV1";
-  var state = {gate1:false, gate2:false, gate3:false, anomaly:false, ending:null};
+  var KEY = "nullAbyssProgressV2";
+  var state = {gate1:false, gate2:false, gate3:false, anomaly:false, ending:null,
+               testi:{}, camFound:false, hijack:{}};
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if(saved && typeof saved === "object"){ state = Object.assign(state, saved); }
+    if(saved && typeof saved === "object"){ state = Object.assign(state, saved); state.testi = saved.testi || {}; state.hijack = saved.hijack || {}; }
   }catch(e){}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
   function $(id){ return document.getElementById(id); }
 
-  var boot = $("boot"), terminal = $("terminal");
+  var SUBJECTS = [
+    {num:"NO.01", name:"クロノ", status:"収容中", testi:"「NO.00の部屋の時計だけ、止まってなかった。あの子が時間を結んでたからね。消えた日、全部の時計が3秒だけ巻き戻ったよ」"},
+    {num:"NO.04", name:"アリス", status:"収容中", testi:"「鏡の中でだけ、あの子は映ってたの。名前はね、鏡文字で『ルエユ』って読めた。……本当の順番は、逆だよ」"},
+    {num:"NO.07", name:"ノクス", status:"収容中", testi:"「影が一人分、多かった時期がある。俺の影じゃない。細くて、紫で、ずっと誰かの後ろを結んでた」"},
+    {num:"NO.09", name:"仮名2025", status:"収容中 — 最も危険", testi:"「あは。俺の数字、鍵に使われたらしいね。……まあいいよ。あの子は俺より先にここにいた。番号が0なのは、始まる前って意味だ」"},
+    {num:"NO.11", name:"エコー", status:"収容中", testi:"「反響の中に、あの子の声が混ざる。『ゆ』……『え』……『る』……。何度も、何度も、呼ばれるのを待つ声が」"},
+    {num:"NO.13", name:"レプリカ", status:"収容中", testi:"「私は一度、あの子を真似たことがある。真似た瞬間、どっちが本物か分からなくなった。あの子は『結ぶ』ことで、自分を保ってたんだ」"},
+    {num:"NO.15", name:"ヴェール", status:"収容中", testi:"「ご安心を。NO.00は安全です。……ええ、消されたのではありません。見えなくされただけ。私はずっと、そう説明しています」"},
+    {num:"NO.19", name:"グラビティ", status:"収容中", testi:"「重力の中心が、昔はもう1つあった。小さくて軽いのに、全部を引き寄せてた。今の中心は、あの子の抜けた穴だ」"},
+    {num:"NO.24", name:"オラクル", status:"収容中", testi:"「予言しておきましょう。全員の言葉を集めた観測者は、第三の扉ではなく、第三の選択に辿り着く。確率は——100%です」"},
+    {num:"NO.99", name:"アビス・コア", status:"収容中", testi:"「……心臓の鼓動は、2つ重なると安定する。片方が消えた日から、この施設はずっと、少しだけ壊れている」"}
+  ];
+
+  // subjects table + testimonies
+  var body = $("subjectBody");
+  SUBJECTS.forEach(function(s, i){
+    var tr = document.createElement("tr");
+    tr.setAttribute("data-testi", String(i));
+    tr.innerHTML = "<td>" + s.num + "</td><td>" + s.name + "</td><td>" + s.status + "</td><td><span class='mark'>未回収</span></td>";
+    tr.addEventListener("click", function(){
+      state.testi[i] = true; save();
+      $("testiBox").classList.remove("hidden");
+      $("testiWho").textContent = "証言 — " + s.num + " " + s.name;
+      $("testiText").textContent = s.testi;
+      render();
+    });
+    body.appendChild(tr);
+  });
+  var blackTr = document.createElement("tr");
+  blackTr.className = "blacked";
+  blackTr.innerHTML = "<td class='num'>NO.00</td><td>■■■■</td><td>削除済み</td><td></td>";
+  body.appendChild(blackTr);
+
+  // boot
   $("enterBtn").addEventListener("click", function(){
-    boot.classList.add("hidden");
-    terminal.classList.remove("hidden");
-    window.scrollTo(0,0);
-    render();
+    $("boot").classList.add("hidden");
+    $("terminal").classList.remove("hidden");
+    window.scrollTo(0,0); render();
   });
 
-  // blackout reveals
+  // blackout + anomaly
   Array.prototype.forEach.call(document.querySelectorAll(".blackout"), function(el){
     el.addEventListener("click", function(){ el.classList.toggle("revealed"); });
   });
-
-  // anomaly: click the "11"
-  $("anomalyCount").addEventListener("click", function(){
-    state.anomaly = true; save(); render();
-  });
+  $("anomalyCount").addEventListener("click", function(){ state.anomaly = true; save(); render(); });
   $("footDot").addEventListener("click", function(){
     state.anomaly = true; save();
-    boot.classList.add("hidden"); terminal.classList.remove("hidden");
-    render();
+    $("boot").classList.add("hidden"); $("terminal").classList.remove("hidden"); render();
     $("anomalyLog").scrollIntoView({behavior:"smooth", block:"center"});
   });
 
-  var ANSWERS = {
-    1: ["A6D923"],
-    2: ["2025"],
-    3: ["ユエル", "ゆえる", "YUEL", "yuel"]
-  };
-  var ERRORS = {
-    1: "違う色のようです。その色は、蝶の力を分け合った姉妹のどちらでしょう。育てたのは——姉の方です。",
-    2: "違う数字のようです。ABYSSで最も危険とされる実験体の名を、もう一度見てください。",
-    3: "その名ではありません。欠片は3つ。ユ・エ・ル。順に結んでください。"
-  };
-
-  Array.prototype.forEach.call(document.querySelectorAll(".gate-form"), function(form){
-    form.addEventListener("submit", function(ev){
-      ev.preventDefault();
-      var gate = Number(form.getAttribute("data-gate"));
-      var input = form.querySelector("input");
-      var raw = (input.value || "").trim().replace(/^#/, "").replace(/\s+/g, "");
-      var ok = ANSWERS[gate].some(function(a){ return raw.toUpperCase() === a.toUpperCase() || raw === a; });
-      var msg = $("msg" + gate);
-      if(ok){
-        state["gate" + gate] = true; save();
-        msg.textContent = gate === 3 ? "——名が、届きました。" : "扉が開きました。";
-        msg.className = "gate-msg ok";
+  // ---- Door 1: swatches ----
+  var SWATCHES = ["#8e354b","#B8CDEB","#ff3355","#A6D923","#3a2f66","#a83242","#C9BFFF","#59ffa4"];
+  var swWrap = $("swatches");
+  SWATCHES.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "swatch"; b.style.background = c; b.setAttribute("data-color", c);
+    b.setAttribute("aria-label", "色見本 " + c);
+    b.addEventListener("click", function(){
+      if(state.gate1) return;
+      var msg = $("msg1");
+      if(c === "#A6D923"){
+        state.gate1 = true; save();
+        msg.textContent = "色が一致しました。扉が開きます。"; msg.className = "gate-msg ok";
         render();
-        if(gate === 3){
-          $("finalPanel").scrollIntoView({behavior:"smooth", block:"start"});
-        }
+        $("hijack1").scrollIntoView({behavior:"smooth", block:"center"});
       }else{
-        msg.textContent = ERRORS[gate];
+        msg.textContent = "違う色のようです。その色は誰の色でしょう。蝶の力を分け合った姉妹のうち、育てたのは姉の方です。";
         msg.className = "gate-msg err";
       }
     });
+    swWrap.appendChild(b);
   });
 
-  function setDoor(gate, unlocked, solved){
-    var form = document.querySelector('.gate-form[data-gate="' + gate + '"]');
-    if(!form) return;
-    form.querySelector("input").disabled = !unlocked || solved;
-    form.querySelector("button").disabled = !unlocked || solved;
-    var st = $("state" + gate);
-    st.textContent = solved ? "OPEN" : (unlocked ? "AWAITING KEY" : "LOCKED");
-    st.className = "state " + (solved ? "open" : "locked");
-    var reward = $("reward" + gate);
-    if(reward){ reward.classList.toggle("hidden", !solved); }
+  // ---- Door 2: cameras + keypad ----
+  var CAMS = [
+    {id:"CAM 01", text:"収容室A。クロノが止まった時計を眺めている。異常なし。"},
+    {id:"CAM 02", text:"廊下。誰もいない。だが床に、細い紫の糸のような光が一瞬だけ光った。"},
+    {id:"CAM 03", text:"記録保管室 — 消去作業の日。職員の後ろの壁に、誰かが書き残した数字が見える：『2025』。その下に小さく『あの子の鍵に』。", found:true},
+    {id:"CAM 04", text:"鏡の部屋。アリスの姿が二重に映っている。片方は、こちらを見て首を振った。"},
+    {id:"CAM 05", text:"最深部入口。アビス・コアの鼓動に合わせて、照明が明滅している。"},
+    {id:"CAM 06", text:"観測室。先任観測者の椅子が、空のまま回っている。机の上に置き手紙：『数えて』。"}
+  ];
+  var camWrap = $("cams");
+  CAMS.forEach(function(cam){
+    var b = document.createElement("button");
+    b.className = "cam"; b.textContent = cam.id; b.setAttribute("data-cam", cam.id);
+    b.addEventListener("click", function(){
+      if(!state.gate1 || state.gate2) return;
+      $("camView").textContent = cam.id + "： " + cam.text;
+      if(cam.found && !state.camFound){
+        state.camFound = true; save();
+        b.classList.add("found");
+        $("msg2").textContent = "数字を見つけました。キーパッドで入力してください。";
+        $("msg2").className = "gate-msg ok";
+      }
+      render();
+    });
+    camWrap.appendChild(b);
+  });
+  var padValue = "";
+  var pad = $("keypad");
+  ["1","2","3","4","5","6","7","8","9","0"].forEach(function(d){
+    var b = document.createElement("button");
+    b.textContent = d; b.setAttribute("data-digit", d);
+    b.addEventListener("click", function(){
+      if(padValue.length >= 4) return;
+      padValue += d; drawPad();
+    });
+    pad.appendChild(b);
+  });
+  function drawPad(){ $("padDisplay").textContent = padValue; }
+  $("padClear").addEventListener("click", function(){ padValue = ""; drawPad(); });
+  $("padConfirm").addEventListener("click", function(){
+    var msg = $("msg2");
+    if(padValue === "2025"){
+      state.gate2 = true; save();
+      msg.textContent = "鍵が一致しました。扉が開きます。"; msg.className = "gate-msg ok";
+      render();
+      $("hijack2").scrollIntoView({behavior:"smooth", block:"center"});
+    }else{
+      msg.textContent = "違う数字のようです。映像の中の数字を、もう一度確かめてください。";
+      msg.className = "gate-msg err";
+      padValue = ""; drawPad();
+    }
+  });
+
+  // ---- Door 3: order chips ----
+  var ORDER = ["ユ","エ","ル"];
+  var picked = [];
+  var chipWrap = $("orderChips");
+  ["ル","エ","ユ"].forEach(function(k){
+    var b = document.createElement("button");
+    b.className = "order-chip"; b.textContent = k; b.setAttribute("data-kana", k);
+    b.addEventListener("click", function(){
+      if(!state.gate2 || state.gate3) return;
+      if(picked.length >= 3) return;
+      picked.push(k); b.classList.add("used"); b.disabled = true;
+      drawOrder();
+      if(picked.length === 3){
+        var msg = $("msg3");
+        if(picked.join("") === ORDER.join("")){
+          state.gate3 = true; save();
+          msg.textContent = "——名が、結ばれました。"; msg.className = "gate-msg ok";
+          render();
+          $("finalPanel").scrollIntoView({behavior:"smooth", block:"start"});
+        }else{
+          msg.textContent = "結び方が違うようです。オラクルの予言を思い出してください：ユ・エ・ル。";
+          msg.className = "gate-msg err";
+          picked = []; drawOrder(); renderChipsDisabled();
+        }
+      }
+    });
+    chipWrap.appendChild(b);
+  });
+  function drawOrder(){
+    var slots = ["＿","＿","＿"];
+    picked.forEach(function(k, i){ slots[i] = k; });
+    $("orderSlots").textContent = slots.join(" ");
   }
+  function renderChipsDisabled(){
+    Array.prototype.forEach.call(chipWrap.querySelectorAll(".order-chip"), function(b){
+      var used = picked.indexOf(b.getAttribute("data-kana")) !== -1;
+      b.classList.toggle("used", used);
+      b.disabled = !state.gate2 || state.gate3 || used;
+    });
+    $("orderReset").disabled = !state.gate2 || state.gate3;
+  }
+  $("orderReset").addEventListener("click", function(){
+    picked = []; drawOrder(); renderChipsDisabled();
+    $("msg3").textContent = ""; $("msg3").className = "gate-msg";
+  });
+
+  // ---- Hijack choices ----
+  var REPLIES = {
+    "1-save": "ユエル：「助ける、か。……ありがとう。じゃあ約束。最後まで数えて。私のことも、他のみんなのことも」",
+    "1-truth": "ユエル：「真実、ね。いいよ、教えてあげる。私は消されたんじゃない。結ぶ役目ごと、しまわれたの」",
+    "2-call": "ユエル：「うん。じゃあ私も、帰る準備しとく。……名前、綺麗に結んでね」",
+    "2-doubt": "ユエル：「迷っていいよ。だってそれだけ、本気で考えてくれてるってことでしょう。待つの、得意だもん」"
+  };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-hijack]"), function(btn){
+    btn.addEventListener("click", function(){
+      var h = btn.getAttribute("data-hijack"), c = btn.getAttribute("data-choice");
+      state.hijack[h] = c; save();
+      var reply = $("hijackReply" + h);
+      reply.textContent = REPLIES[h + "-" + c] || "";
+      reply.classList.remove("hidden");
+    });
+  });
+
+  // ---- Endings ----
+  function chooseEnding(kind){
+    state.ending = kind; save(); render();
+    $("endingPanel").scrollIntoView({behavior:"smooth"});
+  }
+  $("releaseBtn").addEventListener("click", function(){ chooseEnding("release"); });
+  $("sealBtn").addEventListener("click", function(){ chooseEnding("seal"); });
+  $("archiveBtn").addEventListener("click", function(){ chooseEnding("archive"); });
+  $("resetBtn").addEventListener("click", function(){
+    state = {gate1:false, gate2:false, gate3:false, anomaly:false, ending:null, testi:{}, camFound:false, hijack:{}};
+    padValue = ""; picked = []; drawPad(); drawOrder(); save(); render(); window.scrollTo(0,0);
+  });
+
+  function testiDone(){ return SUBJECTS.filter(function(_, i){ return state.testi[i]; }).length; }
 
   function render(){
     $("anomalyLog").classList.toggle("hidden", !state.anomaly);
-    setDoor(1, true, state.gate1);
-    setDoor(2, state.gate1, state.gate2);
-    setDoor(3, state.gate2, state.gate3);
+    // testimonies
+    var rows = body.querySelectorAll("tr[data-testi]");
+    Array.prototype.forEach.call(rows, function(tr){
+      var i = Number(tr.getAttribute("data-testi"));
+      var mark = tr.querySelector(".mark");
+      if(state.testi[i]){ mark.textContent = "回収済み"; tr.classList.add("collected"); }
+      else{ mark.textContent = "未回収"; tr.classList.remove("collected"); }
+    });
+    $("testiCount").textContent = testiDone() + " / 10";
+    // door states
+    var st1 = $("state1"); st1.textContent = state.gate1 ? "OPEN" : "AWAITING COLOR"; st1.className = "state " + (state.gate1 ? "open" : "locked");
+    $("reward1").classList.toggle("hidden", !state.gate1);
+    Array.prototype.forEach.call(swWrap.querySelectorAll(".swatch"), function(b){ b.disabled = state.gate1; });
+    $("hijack1").classList.toggle("hidden", !state.gate1);
+    if(state.hijack["1"]){ var r1 = $("hijackReply1"); r1.textContent = REPLIES["1-" + state.hijack["1"]] || ""; r1.classList.remove("hidden"); }
+
+    var st2 = $("state2"); st2.textContent = state.gate2 ? "OPEN" : (state.gate1 ? "AWAITING KEY" : "LOCKED"); st2.className = "state " + (state.gate2 ? "open" : "locked");
+    $("reward2").classList.toggle("hidden", !state.gate2);
+    Array.prototype.forEach.call(camWrap.querySelectorAll(".cam"), function(b){
+      b.disabled = !state.gate1 || state.gate2;
+      if(b.getAttribute("data-cam") === "CAM 03" && state.camFound) b.classList.add("found");
+    });
+    var padEnabled = state.gate1 && state.camFound && !state.gate2;
+    Array.prototype.forEach.call(pad.querySelectorAll("button"), function(b){ b.disabled = !padEnabled; });
+    $("padConfirm").disabled = !padEnabled;
+    $("padClear").disabled = !padEnabled;
+    $("hijack2").classList.toggle("hidden", !state.gate2);
+    if(state.hijack["2"]){ var r2 = $("hijackReply2"); r2.textContent = REPLIES["2-" + state.hijack["2"]] || ""; r2.classList.remove("hidden"); }
+
+    var st3 = $("state3"); st3.textContent = state.gate3 ? "OPEN" : (state.gate2 ? "AWAITING NAME" : "LOCKED"); st3.className = "state " + (state.gate3 ? "open" : "locked");
+    renderChipsDisabled();
+
     var done = (state.gate1?1:0) + (state.gate2?1:0) + (state.gate3?1:0);
     $("progressText").textContent = done + " / 3";
-    $("finalPanel").classList.toggle("hidden", !state.gate3);
+
+    var allTesti = testiDone() === 10;
+    $("archiveNote").classList.toggle("hidden", !(state.gate3 && allTesti));
+    $("archiveBtn").classList.toggle("hidden", !allTesti);
+    $("finalPanel").classList.toggle("hidden", !state.gate3 || !!state.ending);
     if(state.ending){
       $("endingPanel").classList.remove("hidden");
       $("endingRelease").classList.toggle("hidden", state.ending !== "release");
       $("endingSeal").classList.toggle("hidden", state.ending !== "seal");
-      $("finalPanel").classList.add("hidden");
+      $("endingArchive").classList.toggle("hidden", state.ending !== "archive");
     }else{
       $("endingPanel").classList.add("hidden");
     }
   }
 
-  $("releaseBtn").addEventListener("click", function(){
-    state.ending = "release"; save(); render();
-    $("endingPanel").scrollIntoView({behavior:"smooth"});
-  });
-  $("sealBtn").addEventListener("click", function(){
-    state.ending = "seal"; save(); render();
-    $("endingPanel").scrollIntoView({behavior:"smooth"});
-  });
-  $("resetBtn").addEventListener("click", function(){
-    state = {gate1:false, gate2:false, gate3:false, anomaly:false, ending:null};
-    save(); render(); window.scrollTo(0,0);
-  });
-
+  drawPad(); drawOrder();
   render();
 })();
 </script>
