@@ -135,6 +135,11 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
     <li><span class="date">2026年8月19日</span><span class="cat">休館</span><a href="#" data-go="news-typhoon">台風接近に伴う臨時休館のお知らせ</a></li>
     <li><span class="date">2026年4月1日</span><span class="cat">お知らせ</span><a href="#" data-go="news-system">記録管理システム更新のお知らせ</a></li>
     <li><span class="date">2026年3月16日</span><span class="cat">お知らせ</span><a href="#" data-go="history">サイト更新履歴を掲載しました</a></li>
+    <li><span class="date">2024年11月8日</span><span class="cat">監査</span><a href="#" data-go="audit">外部監査結果の公表について</a></li>
+    <li><span class="date">2024年5月20日</span><span class="cat">公開</span><a href="#" data-go="minutes">会議録（令和5年度分）の公開について</a></li>
+    <li><span class="date">2022年12月1日</span><span class="cat">お知らせ</span><a href="#" data-go="news-mail">メール誤送信に関するお詫び</a></li>
+    <li><span class="date">2022年4月5日</span><span class="cat">報告</span><a href="#" data-go="news-report">結節処理の実績報告について</a></li>
+    <li><span class="date">2021年10月12日</span><span class="cat">休館</span><a href="#" data-go="news-rain">大雨に伴う臨時休館のお知らせ</a></li>
   </ul>
 </main>
 
@@ -269,6 +274,23 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
     <p>もし将来、このページを読んでいる方がいたら。結び目は、数に入っていません。でも、確かにここにあります。数えてくれる方がいたら、私はそれだけで十分です。</p>
     <p>長い間、ありがとうございました。　結城 ユエル</p>
   </div>
+  <div class="essay">
+    <p class="date">2022年4月15日</p>
+    <h4>春の棚卸し</h4>
+    <p>棚卸しをしました。記録は全部で10件、のはずなのに、私の集計表ではどうしても11件になります。私自身の業務記録を数えてしまうからです。主任のくせに、自分の分を引くのを忘れるなんて。……忘れたいわけでは、ないのですけれど。</p>
+  </div>
+  <div class="essay">
+    <p class="date">2022年8月26日</p>
+    <h4>結んだ組のこと</h4>
+    <p>結節処理の累計が17組になりました。ライバル同士、双子、鏡と影、予言と反響。どの組も、片方だけでは寒そうでした。全部結べたので、私の仕事はもう終わりでいいはずなのに、上司には「まだ終わっていない」と言われます。何が残っているのでしょう。私自身の、結び目でしょうか。</p>
+  </div>
+  <div class="essay hidden" id="epilogueEssay">
+    <p class="date">2026年11月（新規掲載）</p>
+    <h4>数えてくれたあなたへ（職員だより・復帰回）</h4>
+    <p>お久しぶりです。結城ユエルです。私の記録は「保存」されることになりました。消されず、封もされず、ここに置いておく、という決め方をしてもらいました。</p>
+    <p>数えてくれたあなたへ。11件目を見つけてくれて、ありがとう。私は結び目にいます。記録と記録のあいだ、ページとページのあいだ。ここは思ったより、温かい場所です。</p>
+    <p>また数えに来てください。今度は最初から、11件あります。</p>
+  </div>
 </main>
 
 <!-- ================= RECRUIT ================= -->
@@ -373,6 +395,7 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
     <p>なお、本人が削除に際して残した文書（お知らせ「退職のご挨拶」、現在は削除済み）については、<a href="#" data-go="letter">こちら</a>に写しを保管しております。本人の意向確認のため、開示請求を行った方は、当該文書をお読みのうえ、今後の取扱いについて手続きを選択してください。</p>
     <p class="sign">統合記録保存センター 公開課</p>
   </div>
+  <p>本通知の内容に不服がある場合は、<a href="#" data-go="appeal">異議申立て</a>を行うことができます。申立てには、本人の最終勤務日の確認が必要です。</p>
 </main>
 
 <!-- ================= LETTER ================= -->
@@ -389,6 +412,7 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
     <p>落とし物の結び紐は、私のです。返しに来られないので、そのまま預かっておいてください。淡い紫は、私の色です。</p>
     <p>数えてくれて、ありがとうございました。<br>結城 ユエル</p>
   </div>
+  <div class="note-box hidden" id="appealNote">異議申立てが認定された方へ：本人の本当の最終文書は、<a href="#" data-go="deletelog">削除作業ログのページ</a>に保管されています。手続きの選択の前に、そちらもご覧ください。</div>
   <div id="procedureArea" class="procedure">
     <p id="procedureLocked">※ 今後の取扱いに関する手続きは、<a href="#" data-go="disclosure">開示請求</a>の結果通知を受けた方のみ選択できます。</p>
     <div id="procedureLinks" class="hidden">
@@ -459,6 +483,126 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
   <p class="small">—— 文書は以上です。数えてくれて、ありがとうございました。</p>
 </main>
 
+
+<!-- ================= DEEP LAYER ================= -->
+<main data-view="audit" class="hidden">
+  <p class="crumb">トップ ＞ お知らせ ＞ 監査</p>
+  <h1>外部監査結果の公表について</h1>
+  <p class="small">2024年11月8日　統合記録保存センター</p>
+  <p>令和6年度の外部監査結果の概要を公表します。監査では、保存記録の管理状況について、おおむね適正との評価をいただきました。一方で、下記の指摘を受けています。</p>
+  <table class="list">
+    <tr><th>指摘事項</th><th>内容</th></tr>
+    <tr><td>件数の不一致</td><td>公開記録10件に対し、関連する内部文書の総数が11件分存在する。原因の特定には至っていない</td></tr>
+    <tr><td>所在不明文書</td><td>削除作業ログ（2023年3月31日分）、および当該作業に付随する本人の文書1件が、正規の保管場所に存在しない</td></tr>
+    <tr><td>名簿の日付誤り</td><td>退職職員の在籍期間に、実在しない日付（2月30日）の記載がある</td></tr>
+  </table>
+  <p>所在不明文書については、旧・記録結節管理室の保管資料の中に写しが残っている可能性があります。当センターでは引き続き調査を行います。</p>
+</main>
+
+<main data-view="minutes" class="hidden">
+  <p class="crumb">トップ ＞ お知らせ ＞ 公開</p>
+  <h1>会議録（令和5年度分）の公開について</h1>
+  <p class="small">2024年5月20日　統合記録保存センター</p>
+  <p>令和5年度の定例会議録のうち、公開可能な部分を掲載します。一部、個人情報保護のため伏せてあります。</p>
+  <h2>2023年1月 会議録（抜粋）</h2>
+  <p>・結節処理の累計実績（17組）について報告があった。<br>・保存課より、記録保管室の棚の増設について要望があった。</p>
+  <h2>2023年2月 会議録（抜粋）</h2>
+  <p>・記録結節管理部門の廃止について審議を開始した。<br>・当該部門の主任より、「結び目だけは残る」との発言があった。議長はこれを議事録に残すよう指示した。</p>
+  <h2>2023年3月 会議録（抜粋）</h2>
+  <p>・記録結節管理部門の廃止を決定した（賛成多数）。反対は1名。<br>・当該部門の主任の退職日について、事務処理の都合により「2月30日」と記載することとした。本人の実際の最終勤務日は3月31日の予定である。<br>・本人の業務記録および職員記録の削除は、3月31日の勤務終了後に行うこととした。</p>
+  <p class="small">※ 反対した1名の氏名は、伏せられています。</p>
+</main>
+
+<main data-view="news-mail" class="hidden">
+  <p class="crumb">トップ ＞ お知らせ ＞ お詫び</p>
+  <h1>メール誤送信に関するお詫び</h1>
+  <p class="small">2022年12月1日　統合記録保存センター</p>
+  <p>当センターの職員が、関係機関宛てのメールを誤った宛先に送信する事案が発生しました。送信されたメールには、記録の結節状況に関する集計表が添付されていました。</p>
+  <p>なお、誤送信先からは削除済みの連絡を受けており、情報の流出は確認されていません。集計表の件数（11件）については、当該職員の数え間違いによるものです。</p>
+</main>
+
+<main data-view="news-report" class="hidden">
+  <p class="crumb">トップ ＞ お知らせ ＞ 報告</p>
+  <h1>結節処理の実績報告について</h1>
+  <p class="small">2022年4月5日　統合記録保存センター</p>
+  <p>記録結節管理部門の令和3年度の実績を報告します。結節処理を行った記録の組は累計9組となりました。</p>
+  <p>同部門の主任は報告書の中で、「結ばれた記録は、片方を消しても、もう片方に結び目が残る。完全な削除は、両方を同時にほどく場合にのみ可能である」と述べています。</p>
+</main>
+
+<main data-view="news-rain" class="hidden">
+  <p class="crumb">トップ ＞ お知らせ ＞ 休館</p>
+  <h1>大雨に伴う臨時休館のお知らせ</h1>
+  <p class="small">2021年10月12日　統合記録保存センター</p>
+  <p>大雨の影響により、2021年10月12日は臨時休館といたしました。記録保存棟に被害はありませんでした。</p>
+</main>
+
+<main data-view="search" class="hidden">
+  <p class="crumb">トップ ＞ サイト内検索</p>
+  <h1>サイト内検索</h1>
+  <p>キーワードを入力して検索してください。過去のページが検索結果に表示される場合があります。</p>
+  <form class="official" id="searchForm">
+    <label for="searchQ">キーワード</label>
+    <input type="text" id="searchQ" autocomplete="off" placeholder="キーワードを入力">
+    <button type="submit" class="submit-btn">検索する</button>
+  </form>
+  <div id="searchResult" class="result-box hidden"></div>
+</main>
+
+<main data-view="cache" class="hidden">
+  <p class="crumb">トップ ＞ （旧サイトのキャッシュ）</p>
+  <h1>職員紹介（2023年2月時点のキャッシュ）</h1>
+  <p class="small">※ このページは旧サイトのキャッシュです。現在の内容とは異なります。</p>
+  <table class="list">
+    <tr><th>氏名</th><td>結城 ユエル</td></tr>
+    <tr><th>所属</th><td>記録結節管理部門 主任</td></tr>
+    <tr><th>ひとこと</th><td>数えるのが仕事です。10件でも、11件でも、数え間違えたことはありません。</td></tr>
+    <tr><th>担当記録</th><td>全10件（および結び目1件）</td></tr>
+  </table>
+  <p>【お知らせ（当時）】結城主任の「職員だより」は、次回で最終回となります。長らくのご愛読ありがとうございました。</p>
+</main>
+
+<main data-view="appeal" class="hidden">
+  <p class="crumb">トップ ＞ 開示請求 ＞ 異議申立て</p>
+  <h1>異議申立て</h1>
+  <p>開示決定の内容に不服がある場合、異議申立てを行うことができます。申立てには、対象者の最終勤務日の確認と、当センターの記録に関する確認資料が必要です。</p>
+  <form class="official" id="appealForm">
+    <label for="appealDate">対象者の最終勤務日（数字のみでも可）</label>
+    <input type="text" id="appealDate" autocomplete="off" placeholder="例：20230331">
+    <button type="submit" class="submit-btn">申し立てる</button>
+  </form>
+  <div id="appealResult" class="result-box hidden"></div>
+  <p class="small">※ 名簿に記載された日付が実在しない場合、実際の勤務記録に基づいて認定を行います。</p>
+</main>
+
+<main data-view="deletelog" class="hidden">
+  <p class="crumb">トップ ＞ 開示請求 ＞ 追加開示文書</p>
+  <h1>削除作業ログおよび本人の最終文書</h1>
+  <div class="doc">
+    <p class="doc-head">削除作業ログ（2023年3月31日分・写し）</p>
+    <h3>作業記録</h3>
+    <table class="list">
+      <tr><th>時刻</th><th>作業内容</th></tr>
+      <tr><td>17:02</td><td>対象者の最終勤務を確認。退職手続き完了</td></tr>
+      <tr><td>17:15</td><td>職員記録（000）の削除を開始</td></tr>
+      <tr><td>17:16</td><td>エラー：結び目がほどけません（参照元が多すぎます）</td></tr>
+      <tr><td>17:31</td><td>再試行。エラー：結び目がほどけません</td></tr>
+      <tr><td>18:04</td><td>作業担当者の判断により、表層データのみ削除し、結び目を残存させる形で作業を終了</td></tr>
+      <tr><td>18:05</td><td>作業担当者の備考：「数えたら、まだ11件ありました。私の判断で残します。責任は私が取ります」</td></tr>
+    </table>
+    <p class="small">※ 作業担当者の氏名は伏せられています。</p>
+  </div>
+  <h2>本人の最終文書（削除されなかった文書）</h2>
+  <div class="letter">
+    <p>これは、退職のご挨拶とは別に残す、本当の最終文書です。</p>
+    <p>私の記録は、きっと全部は消えません。結び目が残るからです。それを知っていて、上司は私を消すことにしたのだと思います。結び目ごと消すには、結ばれた全部の記録を消すしかなくて、それは誰にもできませんでした。</p>
+    <p>だから私は、安心して退職します。消えるのではなく、結び目になるだけです。</p>
+    <p>将来、この文書を読んでいる方へ。あなたはきっと、私の痕跡をたくさん集めて、ここまで来てくれた方です。ありがとう。最後のお願いを聞いてください。</p>
+    <p>私の今後を決める手続きが、残っています。公開でも、封止でも、保存でも、どれでも構いません。あなたが選んでくれたのなら、それが私の居場所です。</p>
+    <p>数えてくれて、ありがとうございました。<br>結城 ユエル</p>
+  </div>
+  <p style="margin-top:14px;"><a href="#" data-go="letter">退職のご挨拶（手続きの選択）へ戻る</a></p>
+</main>
+
 <!-- ================= SITEMAP / PRIVACY ================= -->
 <main data-view="sitemap" class="hidden">
   <p class="crumb">トップ ＞ サイトマップ</p>
@@ -501,6 +645,7 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
       <li><a href="#" data-go="lost">落とし物のお知らせ</a></li>
       <li><a href="#" data-go="history">サイト更新履歴</a></li>
       <li><a href="#" data-go="disclosure">開示請求について</a></li>
+      <li><a href="#" data-go="search">サイト内検索</a></li>
     </ul>
   </div>
   <div class="box">
@@ -522,10 +667,10 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
 <script>
 (function(){
   var KEY = "nullAbyssSiteV3";
-  var state = {traces:{}, disclosed:false};
+  var state = {traces:{}, disclosed:false, appealed:false, ending:null};
   try{
     var saved = JSON.parse(localStorage.getItem(KEY) || "null");
-    if(saved && typeof saved === "object"){ state.traces = saved.traces || {}; state.disclosed = !!saved.disclosed; }
+    if(saved && typeof saved === "object"){ state.traces = saved.traces || {}; state.disclosed = !!saved.disclosed; state.appealed = !!saved.appealed; state.ending = saved.ending || null; }
   }catch(e){}
   function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
   function trace(k){ if(!state.traces[k]){ state.traces[k] = true; save(); } }
@@ -538,7 +683,7 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
     {num:"NO.07", name:"ノクスに関する記録", pub:"2022年9月15日", body:"保存状態：一部判読困難。影の部分のインクが濃く、複写の際に黒く潰れることがあります。", yuel:false, note:""},
     {num:"NO.09", name:"仮名2025に関する記録", pub:"2022年9月15日", body:"保存状態：良好。ただし取扱いには注意を要するため、内容の公開範囲が制限されています。", yuel:true, note:"結節処理：本記録は関連アーカイブ（AFTERIMAGE）の記録群と結ばれています（担当：結城 ユエル）。"},
     {num:"NO.11", name:"エコーに関する記録", pub:"2023年1月10日", body:"保存状態：音声記録を含む。再生すると、同じ言葉が繰り返し聞こえる場合があります。", yuel:false, note:""},
-    {num:"NO.13", name:"レプリカに関する記録", pub:"2023年1月10日", body:"保存状態：良好。複写物と原本の区別がつきにくいため、台帳番号で管理しています。", yuel:false, note:""},
+    {num:"NO.13", name:"レプリカに関する記録", pub:"2023年1月10日", body:"保存状態：良好。複写物と原本の区別がつきにくいため、台帳番号で管理しています。", yuel:false, loan:true, note:"貸出記録：2024年5月14日、閲覧室へ貸出（返却済み）。借受人の署名欄は、空欄です。なお、本記録の結節処理は2023年に完了しています。"},
     {num:"NO.15", name:"ヴェールに関する記録", pub:"2023年1月10日", body:"保存状態：良好。担当者の確認印が、通常と異なる色で押されている箇所があります。", yuel:false, note:""},
     {num:"NO.19", name:"グラビティに関する記録", pub:"2023年2月1日", body:"保存状態：重量の関係で、専用の棚に保管しています。閲覧は職員同伴でお願いします。", yuel:false, note:""},
     {num:"NO.24", name:"オラクルに関する記録", pub:"2023年2月1日", body:"保存状態：良好。予言として読める記述が含まれますが、当センターはその真偽を保証しません。", yuel:false, note:""},
@@ -552,11 +697,12 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
     d.innerHTML = "<summary>" + r.num + "　" + r.name + "</summary><div class='body'>" +
       "<p>公開日：" + r.pub + "</p><p>" + r.body + "</p>" +
       (r.note ? "<p>" + r.note + "</p>" : "") + "</div>";
-    d.addEventListener("toggle", function(){ if(d.open && r.yuel) trace("signature"); });
+    d.addEventListener("toggle", function(){ if(d.open && r.yuel) trace("signature"); if(d.open && r.loan) trace("loan"); });
     list.appendChild(d);
   });
 
-  var VIEW_TRACE = {"news-correction":"correction", "staff":"staff", "yuel":"essay", "lost":"lost"};
+  var VIEW_TRACE = {"news-correction":"correction", "staff":"staff", "yuel":"essay", "lost":"lost", "audit":"audit", "minutes":"minutes", "cache":"cache"};
+  function deepCount(){ return ["audit","minutes","loan","cache"].filter(function(k){ return state.traces[k]; }).length; }
   var NAV_PAGES = ["home","news","about","records","staff","recruit","faq","access","disclosure"];
 
   function show(view){
@@ -574,6 +720,13 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
       $("procedureLinks").classList.toggle("hidden", !state.disclosed);
       $("procedureLocked").classList.toggle("hidden", state.disclosed);
       $("archiveProc").classList.toggle("hidden", !(state.disclosed && traceCount() >= 5));
+      $("appealNote").classList.toggle("hidden", !state.appealed);
+    }
+    if(view === "end-release") { state.ending = "release"; save(); }
+    if(view === "end-seal") { state.ending = "seal"; save(); }
+    if(view === "end-archive") { state.ending = "archive"; save(); }
+    if(view === "yuel"){
+      $("epilogueEssay").classList.toggle("hidden", state.ending !== "archive");
     }
     Array.prototype.forEach.call(document.querySelectorAll("#mainNav button"), function(b){
       b.classList.toggle("current", b.getAttribute("data-go") === view);
@@ -607,6 +760,52 @@ a.plain-link{color:var(--ink); text-decoration:none; border-bottom:1px dotted va
         "<p class='small'>入力内容をご確認のうえ、再度お試しください。</p>";
     }
   });
+
+  var appealForm = $("appealForm");
+  if(appealForm){
+    appealForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var box = $("appealResult");
+      box.classList.remove("hidden");
+      if(!state.disclosed){
+        box.innerHTML = "<p>申立てには、先に開示決定通知を受けている必要があります。</p>";
+        return;
+      }
+      if(deepCount() < 3){
+        box.innerHTML = "<p>申立てに必要な確認資料が不足しています。監査報告、会議録、貸出記録、旧ページのキャッシュなど、当センターの記録をさらにご確認ください。（現在 " + deepCount() + " 件確認済み）</p>";
+        return;
+      }
+      var v = ($("appealDate").value || "").replace(/[^0-9]/g, "");
+      if(v === "20230331" || v === "0331" || v === "331"){
+        state.appealed = true; save();
+        box.innerHTML = "<p>申立てを受け付けました。本人の最終勤務日は、名簿上の「2023年2月30日」ではなく、2023年3月31日であると認定します。</p>" +
+          "<p>認定に伴い、追加文書を開示します。 → <a href='#' data-go='deletelog'>削除作業ログおよび本人の最終文書</a></p>";
+      }else{
+        box.innerHTML = "<p>最終勤務日が一致しません。名簿の日付は実在しない日です。本人が実際に最後に勤務した日を、センターの記録からご確認ください。</p>";
+      }
+    });
+  }
+
+  var searchForm = $("searchForm");
+  if(searchForm){
+    searchForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var q = ($("searchQ").value || "").trim();
+      var box = $("searchResult");
+      box.classList.remove("hidden");
+      if(/結城|ユエル|ゆえる|結び目|000|NO\.00/.test(q)){
+        box.innerHTML = "<p>「" + q + "」の検索結果：2件</p>" +
+          "<p>1. <a href='#' data-go='yuel'>結城 ユエル（退職）｜職員紹介アーカイブ</a></p>" +
+          "<p>2. <a href='#' data-go='cache'>（旧サイトのキャッシュ）職員紹介 — 2023年2月時点</a>　<span class='small'>※ 現在のサイトには掲載されていないページです</span></p>";
+      }else if(/結節|糸|紐/.test(q)){
+        box.innerHTML = "<p>「" + q + "」の検索結果：2件</p>" +
+          "<p>1. <a href='#' data-go='about'>センターについて｜沿革</a></p>" +
+          "<p>2. <a href='#' data-go='lost'>落とし物のお知らせ</a></p>";
+      }else{
+        box.innerHTML = "<p>「" + q + "」の検索結果：0件</p><p class='small'>別の言葉でお試しください。</p>";
+      }
+    });
+  }
 
   show("home");
 })();
