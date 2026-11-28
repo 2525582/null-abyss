@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NULL ABYSS — 存在しない NO.00</title>
+<style>
+:root{
+  --bg:#07060c; --bg2:#0d0a18; --panel:#120e22; --panel2:#171130;
+  --ink:#ece9f7; --muted:#a49bc4; --line:#3a2f66;
+  --phantom:#7a5cff; --phantom2:#c9bfff; --danger:#ff3355; --ok:#59ffa4;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(122,92,255,.20), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(255,51,85,.08), transparent 60%),
+    linear-gradient(180deg, var(--bg2), var(--bg));
+  color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
+  min-height:100vh; font-size:17px; line-height:1.8;
+}
+a{color:var(--phantom2);}
+button{font-family:inherit; cursor:pointer;}
+.wrap{max-width:880px; margin:0 auto; padding:20px 16px 80px;}
+.hidden{display:none !important;}
+
+/* ---------- boot ---------- */
+#boot{min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px;}
+.boot-kicker{letter-spacing:.5em; color:var(--muted); font-size:13px; border:1px solid var(--line); padding:4px 14px 4px 20px; background:rgba(18,14,34,.7);}
+.boot-title{font-size:clamp(44px,10vw,84px); font-weight:900; letter-spacing:.08em; line-height:1.1; margin:26px 0 6px;
+  text-shadow:6px 6px 0 rgba(122,92,255,.35);}
+.boot-title span{color:var(--phantom2);}
+.boot-sub{color:var(--muted); font-size:clamp(15px,3.4vw,19px); margin-bottom:10px;}
+.boot-warn{border:1px solid var(--danger); color:#ffb3c0; padding:10px 18px; max-width:560px; background:rgba(255,51,85,.06); margin:18px 0 30px; font-size:15px;}
+.btn{
+  display:inline-block; background:var(--phantom); color:#fff; border:none;
+  font-size:19px; font-weight:800; letter-spacing:.2em; padding:16px 42px;
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  box-shadow:6px 6px 0 rgba(0,0,0,.55);
+}
+.btn:active{transform:translate(3px,3px); box-shadow:2px 2px 0 rgba(0,0,0,.55);}
+.btn.ghost{background:transparent; border:1px solid var(--line); color:var(--ink); box-shadow:none;}
+.btn.danger{background:var(--danger);}
+.btn:disabled{opacity:.35; cursor:not-allowed;}
+
+/* ---------- terminal ---------- */
+header.term-head{border-bottom:3px double var(--line); padding:18px 0 12px; margin-bottom:20px;}
+.term-head h1{font-size:clamp(24px,5.4vw,34px); letter-spacing:.14em;}
+.term-head h1 span{color:var(--phantom2);}
+.term-head p{color:var(--muted); font-size:14px; letter-spacing:.2em;}
+.panel{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line); padding:20px; margin-bottom:20px;
+  box-shadow:8px 8px 0 rgba(0,0,0,.45);
+  clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);
+}
+.panel h2{font-size:20px; letter-spacing:.18em; border-left:6px solid var(--phantom); padding-left:12px; margin-bottom:12px;}
+.panel h2 .tag{float:right; font-size:12px; color:var(--muted); letter-spacing:.2em;}
+.countline{font-size:19px;}
+.countline b{font-size:26px; color:var(--phantom2);}
+.countline .anomaly{color:var(--danger); font-weight:900; cursor:pointer; text-decoration:underline dotted; text-underline-offset:5px;}
+table.subjects{width:100%; border-collapse:collapse; font-size:16px;}
+table.subjects td, table.subjects th{border-bottom:1px solid rgba(58,47,102,.6); padding:7px 8px; text-align:left;}
+table.subjects th{color:var(--muted); font-size:13px; letter-spacing:.2em;}
+tr.blacked td{color:transparent; text-shadow:0 0 14px rgba(236,233,247,.55); user-select:none;}
+tr.blacked td.num{color:var(--danger); text-shadow:none; font-weight:900;}
+.log{border-left:3px solid var(--line); padding:6px 0 6px 14px; margin:12px 0; color:#d9d4ee;}
+.log .who{color:var(--phantom2); font-size:13px; letter-spacing:.25em; display:block;}
+.blackout{background:#000; color:#000; padding:0 8px; border:1px solid #241d47; cursor:pointer;}
+.blackout.revealed{background:rgba(122,92,255,.15); color:var(--phantom2);}
+.fragment-chip{display:inline-block; border:1px solid var(--phantom); color:var(--phantom2);
+  font-size:24px; font-weight:900; padding:2px 16px; margin:6px 4px; background:rgba(122,92,255,.10); letter-spacing:.3em;}
+.door{border:1px solid var(--line); padding:16px; margin:14px 0; background:rgba(0,0,0,.25);}
+.door h3{font-size:18px; letter-spacing:.15em; margin-bottom:6px;}
+.door h3 .state{float:right; font-size:13px; letter-spacing:.2em;}
+.state.locked{color:var(--danger);} .state.open{color:var(--ok);}
+.door p{color:#cfc9e8; font-size:16px;}
+.door .hintline{color:var(--muted); font-size:14px;}
+.gate-form{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+.gate-form input{
+  flex:1 1 200px; background:#0a0817; border:1px solid var(--line); color:var(--ink);
+  font-size:19px; padding:12px 14px; letter-spacing:.15em; font-family:inherit;
+}
+.gate-form input:focus{outline:2px solid var(--phantom); outline-offset:1px;}
+.gate-msg{margin-top:10px; font-size:15px; min-height:1.6em;}
+.gate-msg.err{color:#ff8299;} .gate-msg.ok{color:var(--ok);}
+.progressline{font-size:15px; color:var(--muted); letter-spacing:.15em;}
+.progressline b{color:var(--phantom2);}
+.final-choice{display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;}
+.final-choice .btn{flex:1 1 220px;}
+.ending{text-align:center; padding:34px 10px;}
+.ending .big{font-size:clamp(26px,6vw,40px); font-weight:900; letter-spacing:.12em; margin:14px 0;}
+.ending p{max-width:620px; margin:10px auto; color:#ddd8f2;}
+.silhouette{
+  width:170px; height:220px; margin:18px auto; position:relative;
+  background:linear-gradient(180deg,#191233,#0a0817);
+  border:1px solid var(--line);
+  clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px);
+  display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+}
+.silhouette .face{
+  width:104px; height:150px; background:#050410;
+  border-radius:52px 52px 18px 18px; position:relative; margin-bottom:-8px;
+  box-shadow:0 0 0 10px rgba(122,92,255,.10);
+}
+.silhouette .face::before{content:""; position:absolute; top:52px; left:20px; width:16px; height:8px; background:var(--phantom); box-shadow:48px 0 0 rgba(122,92,255,.25);}
+.silhouette .face::after{content:"NO.00"; position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); color:var(--danger); font-size:13px; letter-spacing:.3em;}
+footer.site-foot{border-top:3px double var(--line); margin-top:34px; padding-top:14px; color:var(--muted); font-size:13px; letter-spacing:.18em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
+footer .dot{cursor:pointer; color:var(--line); font-size:18px;}
+.small-note{font-size:13px; color:var(--muted);}
+</style>
+</head>
+<body>
+
+<!-- ============ BOOT ============ -->
+<section id="boot">
+  <div class="boot-kicker">RESTRICTED TERMINAL</div>
+  <h1 class="boot-title">NULL <span>ABYSS</span></h1>
+  <p class="boot-sub">— 存在しない NO.00 —</p>
+  <p>ABYSSの記録は10件のはずだった。<br>だが、数えると11件ある。</p>
+  <div class="boot-warn">警告：この端末は削除済み記録に接続しています。<br>先に進む場合、観測者として記録されます。</div>
+  <button class="btn" id="enterBtn">接続する</button>
+  <p class="small-note" style="margin-top:22px;">この謎は、このサイトの中だけでは解けません。<br>AFTERIMAGE と ABYSS の記録も必要になります。</p>
+</section>
+
+<!-- ============ TERMINAL ============ -->
+<main id="terminal" class="wrap hidden">
+  <header class="term-head">
+    <h1>NULL <span>ABYSS</span> // 削除記録復元端末</h1>
+    <p>OBSERVER TERMINAL — RECORD RESTORATION</p>
+  </header>
+
+  <section class="panel">
+    <h2>記録件数の異常 <span class="tag">ANOMALY</span></h2>
+    <p class="countline">登録対象：<b>10</b> 件　／　端末内の記録：<b class="anomaly" id="anomalyCount" title="何かおかしい">11</b> 件</p>
+    <p>対象一覧には10体しかいない。なのに記録は11件ある。<br>
+    11件目は名前も姿も消されている。この「いないはずの1件」を復元するのが、あなたの仕事です。</p>
+    <div id="anomalyLog" class="log hidden">
+      <span class="who">SYSTEM — 断片回収</span>
+      件数の「11」を押した観測者へ。よく気づきました。<br>
+      消された者の名は、3つの欠片に割れて残っています。1つ目はここに置きます。
+      <div><span class="fragment-chip">ル</span></div>
+      <span class="small-note">※ 名の欠片は、あと2つ。扉の向こうと、記録の奥に眠っています。</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>対象一覧 <span class="tag">SUBJECTS / 10</span></h2>
+    <table class="subjects">
+      <tr><th>番号</th><th>名前</th><th>状態</th></tr>
+      <tr><td>NO.01</td><td>クロノ</td><td>収容中</td></tr>
+      <tr><td>NO.04</td><td>アリス</td><td>収容中</td></tr>
+      <tr><td>NO.07</td><td>ノクス</td><td>収容中</td></tr>
+      <tr><td>NO.09</td><td>仮名2025</td><td>収容中 — 最も危険</td></tr>
+      <tr><td>NO.11</td><td>エコー</td><td>収容中</td></tr>
+      <tr><td>NO.13</td><td>レプリカ</td><td>収容中</td></tr>
+      <tr><td>NO.15</td><td>ヴェール</td><td>収容中</td></tr>
+      <tr><td>NO.19</td><td>グラビティ</td><td>収容中</td></tr>
+      <tr><td>NO.24</td><td>オラクル</td><td>収容中</td></tr>
+      <tr><td>NO.99</td><td>アビス・コア</td><td>収容中</td></tr>
+      <tr class="blacked"><td class="num">NO.00</td><td>■■■■</td><td>削除済み</td></tr>
+    </table>
+    <p class="small-note">※ 一覧の元データは <a href="https://2525582.github.io/abyss/" target="_blank" rel="noopener">ABYSS // 統合収容監視ターミナル</a> にあります。</p>
+  </section>
+
+  <section class="panel">
+    <h2>残された記録 <span class="tag">LOGS</span></h2>
+    <div class="log">
+      <span class="who">職員日誌 — 欠落ページ</span>
+      NO.00の処分が決まった日、担当職員はこう書いて残した。<br>
+      「鍵は遠くに隠すな。あの子は蝶に縁がある。<span class="blackout" data-reveal>蝶の力を育てた姉</span>の色を、そのまま鍵にした」
+    </div>
+    <div class="log">
+      <span class="who">干渉記録 — NO.11 エコー</span>
+      エコーは消去作業の音声を今も反響させている。再生すると、職員の声が混ざる。<br>
+      「二つ目の鍵は……年号で呼ばれた者……その数字を……」
+    </div>
+    <div class="log">
+      <span class="who">予言 — NO.24 オラクル</span>
+      「名は三つに割れた。一つは数の嘘の中。一つは色の扉の向こう。一つは、年号の扉の向こう。<br>
+      三つを結えた者だけが、結えたはずの名を呼べる」
+    </div>
+    <p class="small-note">黒塗りの部分は押すと読めます。ヒントの元データは
+      <a href="https://2525582.github.io/afterimage/" target="_blank" rel="noopener">CHARACTER ARCHIVE — AFTERIMAGE</a> と
+      <a href="https://2525582.github.io/abyss/" target="_blank" rel="noopener">ABYSS</a> にあります。</p>
+  </section>
+
+  <section class="panel">
+    <h2>復元の扉 <span class="tag">RESTORATION</span></h2>
+    <p class="progressline">復元進行度：<b id="progressText">0 / 3</b>　（進行はこの端末に保存されます）</p>
+
+    <div class="door" id="door1">
+      <h3>第一の扉 — 色の鍵 <span class="state locked" id="state1">LOCKED</span></h3>
+      <p>蝶の力を「育てた姉」のテーマカラーが鍵です。<br>
+      AFTERIMAGE の記録で、その子の色コード（6桁）を確かめてください。</p>
+      <p class="hintline">入力例：A1B2C3 の形。記号は不要です。</p>
+      <form class="gate-form" data-gate="1">
+        <input type="text" inputmode="text" autocomplete="off" placeholder="色コード6桁" aria-label="第一の扉の鍵">
+        <button class="btn" type="submit">開く</button>
+      </form>
+      <p class="gate-msg" id="msg1"></p>
+      <div id="reward1" class="hidden">
+        <div class="log">
+          <span class="who">復元断片 — 色</span>
+          色が戻った。消された者の色は、淡い紫 — <b style="color:#c9bfff;">#C9BFFF</b> に近い光。<br>
+          そして名の欠片が、もう1つ。
+          <div><span class="fragment-chip">ユ</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="door" id="door2">
+      <h3>第二の扉 — 年号の鍵 <span class="state locked" id="state2">LOCKED</span></h3>
+      <p>第一の扉が開くと、この扉が目覚めます。<br>
+      「年号で呼ばれた者」— ABYSSで最も危険とされる実験体の名に含まれる、4桁の数字が鍵です。</p>
+      <form class="gate-form" data-gate="2">
+        <input type="text" inputmode="numeric" autocomplete="off" placeholder="4桁の数字" aria-label="第二の扉の鍵" disabled>
+        <button class="btn" type="submit" disabled>開く</button>
+      </form>
+      <p class="gate-msg" id="msg2"></p>
+      <div id="reward2" class="hidden">
+        <div class="log">
+          <span class="who">復元断片 — 声</span>
+          エコーの反響が止んだ。最後に残ったのは、名を呼ぶ声の欠片。
+          <div><span class="fragment-chip">エ</span></div>
+          <span class="small-note">名の欠片：ユ ＋ エ ＋ ル 。順に結えば、名が見えます。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="door" id="door3">
+      <h3>最後の扉 — 名の鍵 <span class="state locked" id="state3">LOCKED</span></h3>
+      <p>集めた3つの欠片を結えた「名」を呼んでください。<br>
+      名を呼ばれた者は、戻ってきます。</p>
+      <form class="gate-form" data-gate="3">
+        <input type="text" autocomplete="off" placeholder="名（カタカナ）" aria-label="最後の扉の鍵" disabled>
+        <button class="btn" type="submit" disabled>名を呼ぶ</button>
+      </form>
+      <p class="gate-msg" id="msg3"></p>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="finalPanel">
+    <h2>NO.00 復元完了 <span class="tag">RESTORED</span></h2>
+    <div class="silhouette"><div class="face"></div></div>
+    <p style="text-align:center;">
+      <b style="font-size:24px; letter-spacing:.2em;">ユエル</b><br>
+      NO.00 ／ RECORD 000 — 色：淡い紫 #C9BFFF<br>
+      AFTERIMAGE と ABYSS、両方の記録から消された「結ぶ者」。<br>
+      記録同士の結び目にいたため、どちらからも存在を消された。
+    </p>
+    <div class="log">
+      <span class="who">ユエル — 最初の言葉</span>
+      「やっと呼んでくれた。……ねえ、決めて。<br>
+      私を外に出す？　それとも、もう一度ここに結い直す？」
+    </div>
+    <p>最後の選択です。どちらを選んでも、結末は記録されます。</p>
+    <div class="final-choice">
+      <button class="btn" id="releaseBtn">解放する</button>
+      <button class="btn danger" id="sealBtn">封印する</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="endingPanel">
+    <div class="ending" id="endingRelease">
+      <p class="progressline">ENDING — RELEASE</p>
+      <p class="big">結び目は、ほどけた。</p>
+      <p>端末から11件目の記録が消えた。消えたのではない。外に出たのだ。</p>
+      <p>AFTERIMAGE の空に淡い紫の光が一筋、ABYSS の監視カメラに一瞬だけ、誰もいないはずの廊下を歩く影が映ったという。</p>
+      <p>ユエルは、もう「存在しない子」ではない。</p>
+      <p style="margin-top:18px;">NULL ABYSS — 解放エンド到達<br>記録者（作者）：ぱんだ</p>
+    </div>
+    <div class="ending hidden" id="endingSeal">
+      <p class="progressline">ENDING — SEAL</p>
+      <p class="big">結び目は、結い直された。</p>
+      <p>11件目の記録は、ふたたび黒く塗られた。端末は10件に戻り、施設に静けさが戻る。</p>
+      <p>だが封印の最後の瞬間、ユエルは笑ってこう残した。<br>「いいよ。次に数えてくれる人を、待ってるから」</p>
+      <p>数えてください。対象は10体。記録は——11件のままです。</p>
+      <p style="margin-top:18px;">NULL ABYSS — 封印エンド到達<br>記録者（作者）：ぱんだ</p>
+    </div>
+    <div style="text-align:center; margin-top:10px;">
+      <button class="btn ghost" id="resetBtn">記録をリセットして最初から</button>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <span>NULL ABYSS — A FAN-MADE PUZZLE LINKED TO AFTERIMAGE / ABYSS</span>
+    <span>AUTHOR: ぱんだ <span class="dot" id="footDot">.</span></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var KEY = "nullAbyssProgressV1";
+  var state = {gate1:false, gate2:false, gate3:false, anomaly:false, ending:null};
+  try{
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if(saved && typeof saved === "object"){ state = Object.assign(state, saved); }
+  }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+  function $(id){ return document.getElementById(id); }
+
+  var boot = $("boot"), terminal = $("terminal");
+  $("enterBtn").addEventListener("click", function(){
+    boot.classList.add("hidden");
+    terminal.classList.remove("hidden");
+    window.scrollTo(0,0);
+    render();
+  });
+
+  // blackout reveals
+  Array.prototype.forEach.call(document.querySelectorAll(".blackout"), function(el){
+    el.addEventListener("click", function(){ el.classList.toggle("revealed"); });
+  });
+
+  // anomaly: click the "11"
+  $("anomalyCount").addEventListener("click", function(){
+    state.anomaly = true; save(); render();
+  });
+  $("footDot").addEventListener("click", function(){
+    state.anomaly = true; save();
+    boot.classList.add("hidden"); terminal.classList.remove("hidden");
+    render();
+    $("anomalyLog").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  var ANSWERS = {
+    1: ["A6D923"],
+    2: ["2025"],
+    3: ["ユエル", "ゆえる", "YUEL", "yuel"]
+  };
+  var ERRORS = {
+    1: "違う色のようです。その色は、蝶の力を分け合った姉妹のどちらでしょう。育てたのは——姉の方です。",
+    2: "違う数字のようです。ABYSSで最も危険とされる実験体の名を、もう一度見てください。",
+    3: "その名ではありません。欠片は3つ。ユ・エ・ル。順に結んでください。"
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll(".gate-form"), function(form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var gate = Number(form.getAttribute("data-gate"));
+      var input = form.querySelector("input");
+      var raw = (input.value || "").trim().replace(/^#/, "").replace(/\s+/g, "");
+      var ok = ANSWERS[gate].some(function(a){ return raw.toUpperCase() === a.toUpperCase() || raw === a; });
+      var msg = $("msg" + gate);
+      if(ok){
+        state["gate" + gate] = true; save();
+        msg.textContent = gate === 3 ? "——名が、届きました。" : "扉が開きました。";
+        msg.className = "gate-msg ok";
+        render();
+        if(gate === 3){
+          $("finalPanel").scrollIntoView({behavior:"smooth", block:"start"});
+        }
+      }else{
+        msg.textContent = ERRORS[gate];
+        msg.className = "gate-msg err";
+      }
+    });
+  });
+
+  function setDoor(gate, unlocked, solved){
+    var form = document.querySelector('.gate-form[data-gate="' + gate + '"]');
+    if(!form) return;
+    form.querySelector("input").disabled = !unlocked || solved;
+    form.querySelector("button").disabled = !unlocked || solved;
+    var st = $("state" + gate);
+    st.textContent = solved ? "OPEN" : (unlocked ? "AWAITING KEY" : "LOCKED");
+    st.className = "state " + (solved ? "open" : "locked");
+    var reward = $("reward" + gate);
+    if(reward){ reward.classList.toggle("hidden", !solved); }
+  }
+
+  function render(){
+    $("anomalyLog").classList.toggle("hidden", !state.anomaly);
+    setDoor(1, true, state.gate1);
+    setDoor(2, state.gate1, state.gate2);
+    setDoor(3, state.gate2, state.gate3);
+    var done = (state.gate1?1:0) + (state.gate2?1:0) + (state.gate3?1:0);
+    $("progressText").textContent = done + " / 3";
+    $("finalPanel").classList.toggle("hidden", !state.gate3);
+    if(state.ending){
+      $("endingPanel").classList.remove("hidden");
+      $("endingRelease").classList.toggle("hidden", state.ending !== "release");
+      $("endingSeal").classList.toggle("hidden", state.ending !== "seal");
+      $("finalPanel").classList.add("hidden");
+    }else{
+      $("endingPanel").classList.add("hidden");
+    }
+  }
+
+  $("releaseBtn").addEventListener("click", function(){
+    state.ending = "release"; save(); render();
+    $("endingPanel").scrollIntoView({behavior:"smooth"});
+  });
+  $("sealBtn").addEventListener("click", function(){
+    state.ending = "seal"; save(); render();
+    $("endingPanel").scrollIntoView({behavior:"smooth"});
+  });
+  $("resetBtn").addEventListener("click", function(){
+    state = {gate1:false, gate2:false, gate3:false, anomaly:false, ending:null};
+    save(); render(); window.scrollTo(0,0);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
